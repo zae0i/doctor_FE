@@ -114,7 +114,8 @@ export default function App() {
       const formData = new FormData()
       formData.append('audio', wavBlob, 'recording.wav')
 
-      const res = await fetch('/api/process', { method: 'POST', body: formData })
+      const apiBase = import.meta.env.VITE_API_URL || ''
+      const res = await fetch(`${apiBase}/api/process`, { method: 'POST', body: formData })
       const data = await res.json()
 
       if (!res.ok) throw new Error(data.error || '처리 중 오류가 발생했습니다.')
